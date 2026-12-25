@@ -29,6 +29,8 @@ export * from "./learning-progress.schema.ts";
 export * from "./support.schema.ts";
 export * from "./tasks.schema.ts";
 export * from "./workshops.schema.ts";
+export * from "./marketing.schema.ts";
+export * from "./image-uploads.schema.ts";
 export * from "./chat.schema.ts";
 export * from "./editor-tokens.schema.ts";
 export * from "./coding-practice.schema.ts";
@@ -177,7 +179,11 @@ import type { LegalPageTable } from "./legal-pages.schema.ts";
 import type { QuoteTable } from "./quotes.schema.ts";
 import type { ShortLinkTable } from "./short-links.schema.ts";
 import type {
+  WhatsAppCampaignRecipientTable,
+  WhatsAppCampaignTable,
   WhatsAppContactTable,
+  WhatsAppTemplateMediaTable,
+  WhatsAppTemplateTable,
   WhatsAppMessageTable,
   WhatsAppWebhookEventTable,
 } from "./whatsapp.schema.ts";
@@ -204,6 +210,7 @@ import type {
 } from "./ta-accounts.schema.ts";
 import type { UserThemeTable } from "./user-themes.schema.ts";
 import type { UserSettingsTable } from "./user-settings.schema.ts";
+import type { UserSettingsRevisionTable } from "./user-settings-revisions.schema.ts";
 import type { WishlistItemTable } from "./wishlist.schema.ts";
 import type {
   CertificateAcademySettingsTable,
@@ -237,6 +244,15 @@ import type {
   WorkshopSessionTable,
   WorkshopTable,
 } from "./workshops.schema.ts";
+import type {
+  MarketingEmailOptoutTable,
+  MarketingEmailRecipientTable,
+  MarketingEmailTable,
+  MarketingEmailTemplateTable,
+  MarketingListPersonTable,
+  MarketingListTable,
+} from "./marketing.schema.ts";
+import type { ImageUploadTable } from "./image-uploads.schema.ts";
 import type {
   ChatHiddenMessageTable,
   ChatMemberTable,
@@ -408,6 +424,10 @@ export interface Database {
   whatsapp_messages: WhatsAppMessageTable;
   whatsapp_webhook_events: WhatsAppWebhookEventTable;
   whatsapp_contacts: WhatsAppContactTable;
+  whatsapp_templates: WhatsAppTemplateTable;
+  whatsapp_campaigns: WhatsAppCampaignTable;
+  whatsapp_campaign_recipients: WhatsAppCampaignRecipientTable;
+  whatsapp_template_media: WhatsAppTemplateMediaTable;
   wishlist_items: WishlistItemTable;
 
   // Course certificates
@@ -459,10 +479,23 @@ export interface Database {
   // One settings.json per learner (the theme method is stored inside it)
   user_settings: UserSettingsTable;
 
+  // Immutable theme settings snapshots, one per explicit Apply
+  user_settings_revisions: UserSettingsRevisionTable;
+
   // Workshops
   workshops: WorkshopTable;
   workshop_sessions: WorkshopSessionTable;
   workshop_registrations: WorkshopRegistrationTable;
+
+  // Email marketing
+  marketing_emails: MarketingEmailTable;
+  marketing_email_recipients: MarketingEmailRecipientTable;
+  marketing_email_templates: MarketingEmailTemplateTable;
+  marketing_email_optouts: MarketingEmailOptoutTable;
+  // People from outside the academy, for email and WhatsApp campaigns
+  marketing_lists: MarketingListTable;
+  marketing_list_people: MarketingListPersonTable;
+  image_uploads: ImageUploadTable;
   live_attendance: LiveAttendanceTable;
 
   // Chat
